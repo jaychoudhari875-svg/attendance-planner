@@ -17,3 +17,13 @@ test("rejects bad values", () => {
   assert.match(validateSubject({ ...good, minimum: 100 }), /Minimum/);
   assert.match(validateSubject({}), /name/);
 });
+
+test("accepts total of 1000 and rejects 1001", () => {
+  // total = 1000 should be valid
+  assert.strictEqual(validateSubject({ ...good, total: 1000 }), null);
+  // total = 1001 should be rejected
+  assert.match(
+    validateSubject({ ...good, total: 1001 }),
+    /Total classes must be 1000 or less/
+  );
+});

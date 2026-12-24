@@ -16,6 +16,9 @@ export function validateSubject(data) {
   if (!Number.isInteger(total) || total < 0) {
     return "Total classes must be a whole number, 0 or more";
   }
+  if (total > 1000) {
+    return "Total classes must be 1000 or less";
+  }
   if (attended > total) {
     return "Attended classes cannot be more than total classes";
   }
