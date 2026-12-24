@@ -102,22 +102,4 @@ The tests cover the calculation and the input validation.
 
 ## Code0 usage experience
 
-### 1. Understanding the attendance calculation
-- **What I asked:** Explain `attendance.js` line by line, including why it uses `floor` and `ceil`.
-- **How it helped:** ___
-- **What I verified:** ___
-- **Outcome:** ___
 
-### 2. Reviewing the input validation
-- **What I asked:** Find invalid inputs that `validate.js` might miss.
-- **How it helped:** It pointed out ___
-- **What I verified:** I tried ___ in the app and saw ___
-- **Outcome:** ___
-
-### 3. Adding a calculation test
-- **What I asked:** Add a test for 45 of 50 classes at an 80% minimum.
-- **How it helped:** ___
-- **What I verified:** ___
-- **Outcome:** ___
-
-I also used Claude to build the first version of this project.
