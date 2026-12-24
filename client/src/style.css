@@ -1,0 +1,45 @@
+body {
+  margin: 0;
+  background: #f3f5f8;
+  color: #1d2733;
+  font-family: system-ui, sans-serif;
+}
+main { max-width: 640px; margin: 0 auto; padding: 24px 16px; }
+h2 { margin: 0 0 12px; font-size: 1.2rem; overflow-wrap: anywhere; }
+
+form, .card {
+  background: white;
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+}
+label { display: block; margin-bottom: 12px; }
+input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  font: inherit;
+  border: 1px solid #8b97a5;
+  border-radius: 6px;
+}
+button {
+  margin: 0 8px 8px 0;
+  padding: 8px 14px;
+  font: inherit;
+  background: white;
+  border: 1px solid #8b97a5;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover { background: #e8ecf1; }
+button[type="submit"] { background: #1f5fbf; border-color: #1f5fbf; color: white; }
+
+/* The colour on the left shows the status */
+.card { border-left: 6px solid #8b97a5; }
+.safe { border-left-color: #1c8a4d; }
+.warning { border-left-color: #d08700; }
+.danger { border-left-color: #c93030; }
+.label { font-size: 0.8rem; font-weight: normal; color: #5a6675; }
+.error { padding: 12px; background: #fde8e8; color: #8f1d1d; border-radius: 6px; }
