@@ -99,7 +99,46 @@ The tests cover the calculation and the input validation.
 - A wrong present/absent click is corrected by editing the numbers; the
   history entry stays
 - The API routes and React components have no automated tests
+- The 1000-class limit is checked when adding or editing a subject, but not when
+  marking a class present or absent
 
 ## Code0 usage experience
 
+I used Code0 (CodeZero AI IDE 2.3.8) with a free OpenRouter model.
 
+### 1. Understanding the attendance calculation
+
+- **What I asked:** Explain `attendance.js` line by line for someone who knows
+  C++, including why it uses `floor` and `ceil`.
+- **How it helped:** It explained each line, and why classes you can miss are
+  rounded down while classes you must attend are rounded up. It was vague about
+  why we divide by `minimum` and by `100 - minimum`.
+- **What I verified:** I worked out 30 of 36 classes at a 75% minimum myself
+  and got 4 classes, the same as the app's test.
+- **Outcome:** No code changed. I understood how the main calculation works.
+
+### 2. Reviewing the input validation
+
+- **What I asked:** Find invalid inputs that `validate.js` still accepts.
+- **How it helped:** It suggested two cases: 0 of 0 classes, and 0 of 10
+  classes with a 50% minimum. Both suggestions were wrong.
+- **What I verified:** Both inputs were run through the real code. 0 of 0 gives
+  "no classes", which is right for a new subject. 0 of 10 gives "danger" and
+  says to attend the next 10, which is right because 10 of 20 is 50%.
+- **Outcome:** I rejected both suggestions. Checking them led to a real gap
+  that Code0 had missed: there was no upper limit on the number of classes.
+
+### 3. Adding a limit on total classes
+
+- **What I asked:** Reject totals above 1000 and add a test for 1000 and 1001.
+- **How it helped:** It changed `validate.js` and wrote the test in
+  `validate.test.js`.
+- **What I verified:** I ran `npm test` and all 8 tests passed. I also tried
+  1001 classes in the app and saw "Total classes must be 1000 or less".
+- **Outcome:** The change was kept. Very large numbers no longer give a broken
+  result.
+
+## Other AI help
+
+I also used Claude to build the first version of this project, review Code0's
+answers and help write this README.
